@@ -1,0 +1,18 @@
+{
+  "name": "tp7",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "kafka": "docker compose up -d",
+    "esperar": "powershell -Command Start-Sleep -Seconds 10",
+    "api": "node backend/api.js",
+    "orchestrator": "node backend/orchestrator.js",
+    "gateway": "node backend/gateway.js",
+    "frontend": "npm run dev --prefix app",
+    "dev": "concurrently -n \"KAFKA,WAIT,API,ORCH,GATE,FRONT\" -c \"yellow,gray,green,blue,magenta,cyan\" \"npm run kafka\" \"npm run esperar\" \"npm run api\" \"npm run orchestrator\" \"npm run gateway\" \"npm run frontend\""
+
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
